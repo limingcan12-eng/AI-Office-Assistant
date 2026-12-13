@@ -1,0 +1,244 @@
+{
+  "version": "0.3.0",
+  "kind": "app",
+  "dependencies": [],
+  "app": {
+    "name": "AI综合自动化办公助手",
+    "mode": "workflow",
+    "description": "统一调用项目一的本地模块",
+    "icon": "📚",
+    "icon_background": "#E9F4FF",
+    "use_icon_as_answer_icon": false
+  },
+  "workflow": {
+    "features": {},
+    "environment_variables": [
+      {
+        "id": "office-assistant-token",
+        "name": "OFFICE_ASSISTANT_TOKEN",
+        "selector": [
+          "env",
+          "OFFICE_ASSISTANT_TOKEN"
+        ],
+        "value": "",
+        "value_type": "secret",
+        "description": "本地工具服务令牌"
+      }
+    ],
+    "conversation_variables": [],
+    "graph": {
+      "nodes": [
+        {
+          "id": "1",
+          "type": "custom",
+          "position": {
+            "x": 100,
+            "y": 160
+          },
+          "positionAbsolute": {
+            "x": 100,
+            "y": 160
+          },
+          "width": 242,
+          "height": 80,
+          "data": {
+            "variables": [
+              {
+                "variable": "message",
+                "label": "需求",
+                "type": "paragraph",
+                "required": true,
+                "max_length": 1000,
+                "options": []
+              },
+              {
+                "variable": "params_json",
+                "label": "参数 JSON（可选）",
+                "type": "paragraph",
+                "required": false,
+                "max_length": 20000,
+                "options": []
+              }
+            ],
+            "type": "start",
+            "title": "提出办公需求",
+            "desc": "",
+            "selected": false
+          }
+        },
+        {
+          "id": "2",
+          "type": "custom",
+          "position": {
+            "x": 400,
+            "y": 160
+          },
+          "positionAbsolute": {
+            "x": 400,
+            "y": 160
+          },
+          "width": 242,
+          "height": 80,
+          "data": {
+            "type": "code",
+            "title": "准备工具参数",
+            "code_language": "python3",
+            "code": "import json\n\ndef main(message: str, params_json: str = '') -> dict:\n    raw = (params_json or '').strip()\n    params = json.loads(raw) if raw else {}\n    if not isinstance(params, dict):\n        raise ValueError('参数必须为 JSON 对象')\n    return {'body': json.dumps({'message': message, 'params': params}, ensure_ascii=False)}\n",
+            "variables": [
+              {
+                "variable": "message",
+                "value_selector": [
+                  "1",
+                  "message"
+                ]
+              },
+              {
+                "variable": "params_json",
+                "value_selector": [
+                  "1",
+                  "params_json"
+                ]
+              }
+            ],
+            "outputs": {
+              "body": {
+                "type": "string",
+                "children": null
+              }
+            }
+          }
+        },
+        {
+          "id": "3",
+          "type": "custom",
+          "position": {
+            "x": 700,
+            "y": 160
+          },
+          "positionAbsolute": {
+            "x": 700,
+            "y": 160
+          },
+          "width": 242,
+          "height": 80,
+          "data": {
+            "type": "http-request",
+            "title": "执行办公助手工具",
+            "method": "post",
+            "url": "http://host.docker.internal:8770/run",
+            "authorization": {
+              "type": "no-auth",
+              "config": null
+            },
+            "params": "",
+            "headers": "Content-Type: application/json\nAuthorization: Bearer {{#env.OFFICE_ASSISTANT_TOKEN#}}",
+            "body": {
+              "type": "raw-text",
+              "data": [
+                {
+                  "type": "text",
+                  "value": "{{#2.body#}}"
+                }
+              ]
+            },
+            "timeout": {
+              "max_read_timeout": 60,
+              "max_write_timeout": 10,
+              "max_connect_timeout": 10
+            },
+            "ssl_verify": true,
+            "retry_config": {
+              "retry_enabled": false,
+              "max_retries": 0,
+              "retry_interval": 100
+            }
+          }
+        },
+        {
+          "id": "4",
+          "type": "custom",
+          "position": {
+            "x": 1000,
+            "y": 160
+          },
+          "positionAbsolute": {
+            "x": 1000,
+            "y": 160
+          },
+          "width": 242,
+          "height": 80,
+          "data": {
+            "outputs": [
+              {
+                "variable": "result",
+                "value_selector": [
+                  "3",
+                  "body"
+                ],
+                "value_type": "string"
+              },
+              {
+                "variable": "http_status",
+                "value_selector": [
+                  "3",
+                  "status_code"
+                ],
+                "value_type": "number"
+              }
+            ],
+            "type": "end",
+            "title": "输出",
+            "desc": "",
+            "selected": false
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "1-2",
+          "source": "1",
+          "target": "2",
+          "sourceHandle": "source",
+          "targetHandle": "target",
+          "type": "custom",
+          "data": {
+            "sourceType": "start",
+            "targetType": "code",
+            "isInIteration": false
+          }
+        },
+        {
+          "id": "2-3",
+          "source": "2",
+          "target": "3",
+          "sourceHandle": "source",
+          "targetHandle": "target",
+          "type": "custom",
+          "data": {
+            "sourceType": "code",
+            "targetType": "http-request",
+            "isInIteration": false
+          }
+        },
+        {
+          "id": "3-4",
+          "source": "3",
+          "target": "4",
+          "sourceHandle": "source",
+          "targetHandle": "target",
+          "type": "custom",
+          "data": {
+            "sourceType": "http-request",
+            "targetType": "end",
+            "isInIteration": false
+          }
+        }
+      ],
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      }
+    }
+  }
+}

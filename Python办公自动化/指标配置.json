@@ -1,0 +1,36 @@
+{
+  "metrics": [
+    {"id": "share_unitree", "company": "宇树科技", "name": "全球出货量份额", "period": "2026年第三季度", "unit": "%", "status": "第三方估算", "scope": "Counterpoint 全球人形机器人出货", "section": 7, "source": "M1", "pattern": "2026 年 12 月 3 日发布的第三季度追踪估算[^\\n]*?宇树占 \\*\\*(?P<value>[0-9.]+)%"},
+    {"id": "share_ubtech", "company": "优必选", "name": "全球出货量份额", "period": "2026年第三季度", "unit": "%", "status": "第三方估算", "scope": "Counterpoint 全球人形机器人出货", "section": 7, "source": "M1", "pattern": "2026 年 12 月 3 日发布的第三季度追踪估算[^\\n]*?优必选占 \\*\\*(?P<value>[0-9.]+)%"},
+    {"id": "share_tesla", "company": "特斯拉 Optimus", "name": "全球出货量份额", "period": "2026年第三季度", "unit": "%", "status": "待验证", "scope": "Counterpoint 公开摘要未列示该产品的份额", "source": "M1"},
+    {"id": "unitree_shipments", "company": "宇树科技", "name": "人形机器人出货量", "period": "2025年", "unit": "台", "status": "招股书披露", "scope": "宇树人形机器人，不分型号", "section": 4, "source": "U1", "pattern": "2025 年出货 (?P<value>[0-9,]+) 台，销量"},
+    {"id": "unitree_sales", "company": "宇树科技", "name": "人形机器人销量", "period": "2025年", "unit": "台", "status": "招股书披露", "scope": "宇树人形机器人，不分型号", "section": 4, "source": "U1", "pattern": "2025 年出货 [0-9,]+ 台，销量 (?P<value>[0-9,]+) 台"},
+    {"id": "unitree_revenue", "company": "宇树科技", "name": "人形机器人主营收入", "period": "2025年", "unit": "亿元人民币", "status": "招股书披露", "scope": "宇树人形机器人主营业务", "section": 4, "source": "U1", "pattern": "2025 年出货 [^\\n]*?人形机器人主营收入 \\*\\*(?P<value>[0-9.]+) 亿元人民币"},
+    {"id": "ubtech_sales", "company": "优必选", "name": "全尺寸具身人形机器人销量", "period": "2026年上半年", "unit": "台", "status": "中报披露", "scope": "全尺寸类别，涵盖多个场景及型号", "section": 4, "source": "B1", "pattern": "2026 年上半年全尺寸具身智能人形机器人销量 (?P<value>[0-9,]+) 台"},
+    {"id": "ubtech_revenue", "company": "优必选", "name": "全尺寸产品及服务收入", "period": "2026年上半年", "unit": "亿元人民币", "status": "中报披露", "scope": "含全尺寸产品及服务", "section": 4, "source": "B1", "pattern": "2026 年上半年全尺寸具身智能人形机器人销量 [0-9,]+ 台，产品及服务收入 (?P<value>[0-9.]+) 亿元人民币"},
+    {"id": "ubtech_guidance", "company": "优必选", "name": "Walker S 系列出货指引", "period": "2026年", "unit": "台", "status": "媒体转述指引", "scope": "全年目标口径，实际出货待验证", "section": 4, "source": "B3", "pattern": "公开报道中的 \\*\\*(?P<value>[0-9,]+) 台\\*\\*为 2026 年 Walker S 系列出货指引"},
+    {"id": "tesla_deliveries", "company": "特斯拉 Optimus", "name": "外部客户交付量", "period": "截至报告日", "unit": "台", "status": "待验证", "scope": "早期产线爬坡披露，外部交付量待验证", "source": "T1"},
+    {"id": "r1_price", "company": "宇树科技", "name": "R1 官方商城起价", "period": "截至报告日", "unit": "美元", "status": "公开标价", "scope": "美国官方商城，具体费用按配置核对", "section": 4, "source": "U3", "pattern": "美国官方商城 R1 \\*\\*(?P<value>[0-9,]+) 美元起"},
+    {"id": "g1_price", "company": "宇树科技", "name": "G1 官方商城起价", "period": "截至报告日", "unit": "美元", "status": "公开标价", "scope": "美国官方商城，具体费用按配置核对", "section": 4, "source": "U8", "pattern": "、G1 \\*\\*(?P<value>[0-9,]+) 美元起"},
+    {"id": "h2x_price", "company": "宇树科技", "name": "H2-X 标准版官网售价", "period": "截至报告日", "unit": "万元人民币", "status": "公开标价", "scope": "中国官网，标准版含税", "section": 4, "source": "U4", "pattern": "中国官网 H2-X 标准版 \\*\\*(?P<value>[0-9.]+) 万元人民币（含税）"}
+  ],
+  "charts": [
+    {
+      "file": "图01_季度出货份额.png",
+      "title": "人形机器人出货量份额",
+      "subtitle": "2026 年第三季度，全球市场，Counterpoint 统计口径",
+      "series": [{"metric": "share_unitree", "label": "宇树科技"}, {"metric": "share_ubtech", "label": "优必选"}],
+      "missing": ["share_tesla"],
+      "source_label": "Counterpoint Research，2026 年 12 月 3 日发布",
+      "note": "公开摘要未列示 Optimus 的份额，图中保留此缺口。"
+    },
+    {
+      "file": "图02_宇树出货与销量.png",
+      "title": "宇树科技人形机器人出货与销量",
+      "subtitle": "2025 年度，宇树科技招股书披露",
+      "series": [{"metric": "unitree_shipments", "label": "出货量"}, {"metric": "unitree_sales", "label": "销量"}],
+      "source_label": "宇树科技招股说明书，产销量表",
+      "note": "厂商披露的差异与部分已发货产品尚待签收或验收等收入确认程序有关。"
+    }
+  ]
+}

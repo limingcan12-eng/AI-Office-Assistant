@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI 办公助手 · 工作台</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/echarts.min.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">✦</span><span>AI 办公助手<small>项目一工作台</small></span></div>
+    <nav aria-label="功能导航">
+      <button class="nav selected" data-panel="chat" aria-current="page"><span aria-hidden="true">▤</span> 助手对话 <small id="chat-busy" hidden>执行中</small></button>
+      <button class="nav" data-panel="data"><span aria-hidden="true">▥</span> 数据与图表</button>
+      <button class="nav" data-panel="reports"><span aria-hidden="true">▧</span> 报告中心</button>
+      <button class="nav" data-panel="knowledge"><span aria-hidden="true">▱</span> 知识库</button>
+      <button class="nav" data-panel="imports"><span aria-hidden="true">↥</span> 数据导入</button>
+    </nav>
+    <div class="sidebar-footer"><span class="connection-dot"></span><span id="connection">连接中</span></div>
+  </aside>
+  <main>
+    <header class="top"><p class="crumb">项目一 / <span id="breadcrumb">助手对话</span></p><a id="dify-link" hidden target="_blank" rel="noreferrer">Dify 工作流 ↗</a></header>
+    <section id="chat" class="chat">
+      <div class="chat-scroll">
+        <div id="chat-intro" class="page-title">
+          <h1>今天想做什么？</h1>
+          <div class="suggestions" aria-label="示例任务">
+            <button class="secondary" data-prompt="查询当前批次的 MySQL 统计和图表">查询数据和图表</button>
+            <button class="secondary" data-prompt="查看人形机器人竞品调研">查看竞品分析</button>
+            <button class="secondary" data-prompt="查询报告如何生成和下载" data-prompt-tool="knowledge">查询知识库</button>
+            <button class="secondary" data-prompt="开始模拟面试">开始模拟面试</button>
+          </div>
+        </div>
+        <div id="messages" class="messages" role="log" aria-label="对话消息"></div>
+      </div>
+      <form id="chat-form" class="composer">
+        <div id="interview-context" hidden><span>正在回答面试题</span> <button class="text-button" id="cancel-answer" type="button">取消回答</button></div>
+        <label class="sr-only" for="message">输入需求</label>
+        <textarea id="message" rows="2" required maxlength="3000" placeholder="输入需求，按 Enter 发送"></textarea>
+        <div class="composer-actions">
+          <details><summary>工具设置</summary><label for="tool">调用方式</label><select id="tool"><option value="">自动选择</option><option value="research">竞品调研</option><option value="office">报告生成</option><option value="knowledge">知识查询</option><option value="social">自媒体分析</option><option value="database">数据库统计</option><option value="learning">学习面试</option></select>
+            <label for="params">JSON 参数（可选）</label><textarea id="params" rows="2" placeholder="{}"></textarea></details>
+          <button type="submit" id="send" class="primary">发送</button>
+        </div>
+        <output id="chat-error" role="status"></output>
+      </form>
+    </section>
+    <section id="data" hidden>
+      <div class="page-title"><h1>数据与图表</h1><p>对比最近一次已核验的调研批次。</p></div>
+      <div class="card"><button class="secondary" id="query-data">查询 MySQL 统计</button><div id="data-result" class="module-result" aria-live="polite"><div id="full-chart" class="chart"></div></div></div>
+    </section>
+    <section id="reports" hidden>
+      <div class="page-title action-head"><div><h1>报告中心</h1><p>下载由报告服务生成的 Word、Excel 和 PNG。</p></div><button class="primary" id="generate">从归档调研生成报告</button></div>
+      <p id="report-status" role="status"></p><div class="card file-list" id="all-reports"></div>
+    </section>
+    <section id="knowledge" hidden>
+      <div class="page-title action-head"><div><h1>知识库</h1><p>添加本地资料并在助手对话中检索，答案附有文件和行号。</p></div><a id="knowledge-link" hidden target="_blank" rel="noreferrer">Dify 知识库管理 ↗</a></div>
+      <div class="card"><h2>添加文档</h2><form id="document-form"><label for="document-file">UTF-8 文档，支持 .txt、.md</label><input id="document-file" type="file" accept=".txt,.md" required><button class="primary" type="submit">添加到本地知识库</button><output id="document-status"></output></form></div>
+      <div class="card spaced"><div class="section-head"><h2>已收录资料</h2></div><div id="documents" class="file-list"></div></div>
+    </section>
+    <section id="imports" hidden>
+      <div class="page-title"><h1>数据导入</h1><p>导入小红书或抖音的授权导出。两平台真实样本待验收。</p></div>
+      <div class="card"><form id="import-form"><label for="data-file">授权导出文件（CSV / XLSX）</label><input id="data-file" type="file" accept=".csv,.xlsx" required>
+        <label for="mapping-file">列映射文件（JSON）</label><input id="mapping-file" type="file" accept=".json" required>
+        <label class="check"><input type="checkbox" id="authorized" required> 我有权使用此导出文件及其中的数据</label>
+        <button type="submit" class="primary">校验并导入</button><output id="import-status"></output>
+      </form></div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,706 @@
+{
+  "app": {
+    "description": "",
+    "icon": "🤖",
+    "icon_background": "#FFEAD5",
+    "icon_type": "emoji",
+    "mode": "workflow",
+    "name": "AI商业数据分析工作流",
+    "use_icon_as_answer_icon": false
+  },
+  "dependencies": [
+    {
+      "current_identifier": null,
+      "type": "marketplace",
+      "value": {
+        "marketplace_plugin_unique_identifier": "langgenius/echarts:0.0.9@a3eb908dd0318c524be8f2f6228af8aa686650c22840692e6a611f82dbaa78ba",
+        "version": null
+      }
+    },
+    {
+      "current_identifier": null,
+      "type": "marketplace",
+      "value": {
+        "marketplace_plugin_unique_identifier": "hjlarry/database:0.0.6@534bc26cf5bc4ff6b5557457452287ccc71f00eef9378784c4f43ca49954ca2f",
+        "version": null
+      }
+    }
+  ],
+  "kind": "app",
+  "version": "0.7.0",
+  "workflow": {
+    "conversation_variables": [],
+    "environment_variables": [],
+    "features": {
+      "file_upload": {},
+      "retriever_resource": {
+        "enabled": true
+      },
+      "sensitive_word_avoidance": {
+        "enabled": false
+      },
+      "text_to_speech": {
+        "enabled": false,
+        "language": "",
+        "voice": ""
+      }
+    },
+    "graph": {
+      "edges": [
+        {
+          "data": {
+            "isInIteration": false,
+            "isInLoop": false,
+            "iteration_id": null,
+            "loop_id": null,
+            "sourceType": "start",
+            "targetType": "tool"
+          },
+          "id": "1797079121939-source-1797079191229-target",
+          "source": "1797079121939",
+          "sourceHandle": "source",
+          "target": "1797079191229",
+          "targetHandle": "target",
+          "type": "custom",
+          "zIndex": 0
+        },
+        {
+          "data": {
+            "isInIteration": false,
+            "isInLoop": false,
+            "iteration_id": null,
+            "loop_id": null,
+            "sourceType": "tool",
+            "targetType": "code"
+          },
+          "id": "1797079191229-source-1797079689957-target",
+          "source": "1797079191229",
+          "sourceHandle": "source",
+          "target": "1797079689957",
+          "targetHandle": "target",
+          "type": "custom",
+          "zIndex": 0
+        },
+        {
+          "data": {
+            "isInIteration": false,
+            "isInLoop": false,
+            "iteration_id": null,
+            "loop_id": null,
+            "sourceType": "code",
+            "targetType": "tool"
+          },
+          "id": "1797079689957-source-1797084267985-target",
+          "source": "1797079689957",
+          "sourceHandle": "source",
+          "target": "1797084267985",
+          "targetHandle": "target",
+          "type": "custom",
+          "zIndex": 0
+        },
+        {
+          "data": {
+            "isInIteration": false,
+            "isInLoop": false,
+            "iteration_id": null,
+            "loop_id": null,
+            "sourceType": "tool",
+            "targetType": "http-request"
+          },
+          "id": "1797084267985-source-1797088444018-target",
+          "source": "1797084267985",
+          "sourceHandle": "source",
+          "target": "1797088444018",
+          "targetHandle": "target",
+          "type": "custom",
+          "zIndex": 0
+        },
+        {
+          "data": {
+            "isInIteration": false,
+            "isInLoop": false,
+            "iteration_id": null,
+            "loop_id": null,
+            "sourceType": "http-request",
+            "targetType": "end"
+          },
+          "id": "1797088444018-source-1797087945191-target",
+          "source": "1797088444018",
+          "sourceHandle": "source",
+          "target": "1797087945191",
+          "targetHandle": "target",
+          "type": "custom",
+          "zIndex": 0
+        }
+      ],
+      "nodes": [
+        {
+          "data": {
+            "selected": false,
+            "title": "用户输入",
+            "type": "start",
+            "variables": []
+          },
+          "height": 72,
+          "id": "1797079121939",
+          "position": {
+            "x": -114.27999999999994,
+            "y": 268.5
+          },
+          "positionAbsolute": {
+            "x": -114.27999999999994,
+            "y": 268.5
+          },
+          "selected": false,
+          "sourcePosition": "right",
+          "targetPosition": "left",
+          "type": "custom",
+          "width": 242,
+          "zIndex": 0
+        },
+        {
+          "data": {
+            "is_team_authorization": true,
+            "meta": null,
+            "paramSchemas": [
+              {
+                "auto_generate": null,
+                "default": null,
+                "form": "llm",
+                "human_description": {
+                  "en_US": "The SQL query string.",
+                  "ja_JP": "The SQL query string.",
+                  "pt_BR": "The SQL query string.",
+                  "zh_Hans": "SQL 查询语句。"
+                },
+                "input_schema": null,
+                "label": {
+                  "en_US": "SQL Query",
+                  "ja_JP": "SQL Query",
+                  "pt_BR": "SQL Query",
+                  "zh_Hans": "SQL 查询语句"
+                },
+                "llm_description": "The SQL query string.",
+                "max": null,
+                "min": null,
+                "multiple": false,
+                "name": "query",
+                "options": [],
+                "placeholder": null,
+                "precision": null,
+                "required": true,
+                "scope": null,
+                "template": null,
+                "type": "string"
+              },
+              {
+                "auto_generate": null,
+                "default": null,
+                "form": "llm",
+                "human_description": {
+                  "en_US": "Optional, Filling in this field will overwrite the database connection entered during authorization.",
+                  "ja_JP": "Optional, Filling in this field will overwrite the database connection entered during authorization.",
+                  "pt_BR": "Optional, Filling in this field will overwrite the database connection entered during authorization.",
+                  "zh_Hans": "选填，填写后将覆盖授权时填写的数据库连接。"
+                },
+                "input_schema": null,
+                "label": {
+                  "en_US": "DB URI",
+                  "ja_JP": "DB URI",
+                  "pt_BR": "DB URI",
+                  "zh_Hans": "DB URI"
+                },
+                "llm_description": "",
+                "max": null,
+                "min": null,
+                "multiple": false,
+                "name": "db_uri",
+                "options": [],
+                "placeholder": null,
+                "precision": null,
+                "required": false,
+                "scope": null,
+                "template": null,
+                "type": "string"
+              },
+              {
+                "auto_generate": null,
+                "default": "json",
+                "form": "form",
+                "human_description": {
+                  "en_US": "Choose the output format.",
+                  "ja_JP": "Choose the output format.",
+                  "pt_BR": "Choose the output format.",
+                  "zh_Hans": "选择输出格式。"
+                },
+                "input_schema": null,
+                "label": {
+                  "en_US": "Output format",
+                  "ja_JP": "Output format",
+                  "pt_BR": "Output format",
+                  "zh_Hans": "输出格式"
+                },
+                "llm_description": "",
+                "max": null,
+                "min": null,
+                "multiple": false,
+                "name": "format",
+                "options": [
+                  {
+                    "icon": "",
+                    "label": {
+                      "en_US": "JSON",
+                      "ja_JP": "JSON",
+                      "pt_BR": "JSON",
+                      "zh_Hans": "JSON"
+                    },
+                    "value": "json"
+                  },
+                  {
+                    "icon": "",
+                    "label": {
+                      "en_US": "CSV",
+                      "ja_JP": "CSV",
+                      "pt_BR": "CSV",
+                      "zh_Hans": "CSV"
+                    },
+                    "value": "csv"
+                  },
+                  {
+                    "icon": "",
+                    "label": {
+                      "en_US": "YAML",
+                      "ja_JP": "YAML",
+                      "pt_BR": "YAML",
+                      "zh_Hans": "YAML"
+                    },
+                    "value": "yaml"
+                  },
+                  {
+                    "icon": "",
+                    "label": {
+                      "en_US": "Markdown",
+                      "ja_JP": "Markdown",
+                      "pt_BR": "Markdown",
+                      "zh_Hans": "Markdown"
+                    },
+                    "value": "md"
+                  },
+                  {
+                    "icon": "",
+                    "label": {
+                      "en_US": "Excel",
+                      "ja_JP": "Excel",
+                      "pt_BR": "Excel",
+                      "zh_Hans": "Excel"
+                    },
+                    "value": "xlsx"
+                  },
+                  {
+                    "icon": "",
+                    "label": {
+                      "en_US": "HTML",
+                      "ja_JP": "HTML",
+                      "pt_BR": "HTML",
+                      "zh_Hans": "HTML"
+                    },
+                    "value": "html"
+                  }
+                ],
+                "placeholder": null,
+                "precision": null,
+                "required": false,
+                "scope": null,
+                "template": null,
+                "type": "select"
+              },
+              {
+                "auto_generate": null,
+                "default": null,
+                "form": "form",
+                "human_description": {
+                  "en_US": "Optional. For example {\"connect_args\": {\"ssl\": {\"ca\": \"/path/to/ca.pem\"}}}\nMore connection options can be found at https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine\n",
+                  "ja_JP": "Optional. For example {\"connect_args\": {\"ssl\": {\"ca\": \"/path/to/ca.pem\"}}}\nMore connection options can be found at https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine\n",
+                  "pt_BR": "Optional. For example {\"connect_args\": {\"ssl\": {\"ca\": \"/path/to/ca.pem\"}}}\nMore connection options can be found at https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine\n",
+                  "zh_Hans": "选填项。例如 {\"connect_args\": {\"ssl\": {\"ca\": \"/path/to/ca.pem\"}}}\n更多连接选项可参考 https://docs.sqlalchemy.org/en/20/core/engines.html#sqlalchemy.create_engine\n"
+                },
+                "input_schema": null,
+                "label": {
+                  "en_US": "DB Config Options",
+                  "ja_JP": "DB Config Options",
+                  "pt_BR": "DB Config Options",
+                  "zh_Hans": "数据库连接配置选项"
+                },
+                "llm_description": "",
+                "max": null,
+                "min": null,
+                "multiple": false,
+                "name": "config_options",
+                "options": [],
+                "placeholder": null,
+                "precision": null,
+                "required": false,
+                "scope": null,
+                "template": null,
+                "type": "string"
+              }
+            ],
+            "params": {
+              "config_options": "",
+              "db_uri": "",
+              "format": "",
+              "query": ""
+            },
+            "plugin_id": "hjlarry/database",
+            "plugin_unique_identifier": "hjlarry/database:0.0.6@534bc26cf5bc4ff6b5557457452287ccc71f00eef9378784c4f43ca49954ca2f",
+            "provider_icon": "/console/api/workspaces/current/plugin/icon?tenant_id=41249936-6b3b-4cab-9649-3442295ef32f&filename=65d2d7404efb4952bb715a35ae79ccce92e70b820fd6cdb74e9acc58a505f7cf.svg",
+            "provider_icon_dark": null,
+            "provider_id": "hjlarry/database/database",
+            "provider_name": "hjlarry/database/database",
+            "provider_show_name": "Database",
+            "provider_type": "builtin",
+            "selected": false,
+            "title": "SQL Execute",
+            "tool_configurations": {
+              "config_options": {
+                "type": "mixed",
+                "value": null
+              },
+              "format": {
+                "type": "constant",
+                "value": "json"
+              }
+            },
+            "tool_description": "此工具用于在已存在的数据库中执行 SQL 查询。",
+            "tool_label": "SQL Execute",
+            "tool_name": "sql_execute",
+            "tool_node_version": "2",
+            "tool_parameters": {
+              "db_uri": {
+                "type": "mixed",
+                "value": ""
+              },
+              "query": {
+                "type": "mixed",
+                "value": "SELECT CAST(JSON_OBJECT('report', b.report_payload, 'charts', b.chart_config,\n  'metrics', (SELECT JSON_ARRAYAGG(JSON_OBJECT('position', m.position, 'id', m.metric_id,\n    'company', m.company, 'name', m.metric_name, 'period', m.period, 'unit', m.unit,\n    'status', m.evidence_status, 'scope', m.measurement_scope, 'source', m.source_id,\n    'value', m.metric_value)) FROM ai_office.ao_research_metrics m WHERE m.batch_id = b.batch_id)\n) AS CHAR CHARACTER SET utf8mb4) AS payload_json\nFROM ai_office.ao_research_batches b\nWHERE b.batch_id = '1b399c41eb0d60d67d48a6ced582428d651dcc5151be8532db883f967e55508a';"
+              }
+            },
+            "type": "tool"
+          },
+          "height": 113,
+          "id": "1797079191229",
+          "position": {
+            "x": -109.67999999999998,
+            "y": 430.92
+          },
+          "positionAbsolute": {
+            "x": -109.67999999999998,
+            "y": 430.92
+          },
+          "selected": true,
+          "sourcePosition": "right",
+          "targetPosition": "left",
+          "type": "custom",
+          "width": 241,
+          "zIndex": 0
+        },
+        {
+          "data": {
+            "code": "import json\n\ndef main(arg1: list) -> dict:\n    rows = arg1[0]['result'] if len(arg1) == 1 else []\n    if len(rows) != 1:\n        raise ValueError('查询必须返回一个报告批次')\n    payload = json.loads(rows[0]['payload_json'])\n    payload['metrics'].sort(key=lambda metric: metric.pop('position'))\n    metrics = {metric['id']: metric for metric in payload['metrics']}\n    chart = payload['charts'][0]\n    labels, values = [], []\n    scope = None\n    for point in chart['series']:\n        metric = metrics[point['metric_id']]\n        current = tuple(metric[k] for k in ('period', 'unit', 'status', 'scope', 'source'))\n        if metric['value'] is None or metric['unit'] != '%' or ';' in point['label'] or (scope and current != scope):\n            raise ValueError('图表包含缺失或不可比较的数值')\n        scope = current\n        labels.append(point['label'])\n        values.append(str(metric['value']))\n    if len(values) < 2:\n        raise ValueError('对比图至少需要两条可比较数据')\n    return {'result': json.dumps(payload, ensure_ascii=False, allow_nan=False),\n            'chart_labels': ';'.join(labels), 'chart_data': ';'.join(values)}\n",
+            "code_language": "python3",
+            "outputs": {
+              "chart_data": {
+                "children": null,
+                "type": "string"
+              },
+              "chart_labels": {
+                "children": null,
+                "type": "string"
+              },
+              "result": {
+                "children": null,
+                "type": "string"
+              }
+            },
+            "selected": false,
+            "title": "代码执行",
+            "type": "code",
+            "variables": [
+              {
+                "value_selector": [
+                  "1797079191229",
+                  "json"
+                ],
+                "value_type": "array[object]",
+                "variable": "arg1"
+              }
+            ]
+          },
+          "height": 51,
+          "id": "1797079689957",
+          "position": {
+            "x": 191.32000000000002,
+            "y": 430.92
+          },
+          "positionAbsolute": {
+            "x": 191.32000000000002,
+            "y": 430.92
+          },
+          "selected": true,
+          "sourcePosition": "right",
+          "targetPosition": "left",
+          "type": "custom",
+          "width": 241,
+          "zIndex": 0
+        },
+        {
+          "data": {
+            "is_team_authorization": true,
+            "meta": null,
+            "paramSchemas": [
+              {
+                "auto_generate": null,
+                "default": null,
+                "form": "llm",
+                "human_description": {
+                  "en_US": "chart title",
+                  "ja_JP": "chart title",
+                  "pt_BR": "chart title",
+                  "zh_Hans": "图表的标题"
+                },
+                "input_schema": null,
+                "label": {
+                  "en_US": "title",
+                  "ja_JP": "title",
+                  "pt_BR": "title",
+                  "zh_Hans": "标题"
+                },
+                "llm_description": "chart title",
+                "max": null,
+                "min": null,
+                "multiple": false,
+                "name": "title",
+                "options": [],
+                "placeholder": null,
+                "precision": null,
+                "required": true,
+                "scope": null,
+                "template": null,
+                "type": "string"
+              },
+              {
+                "auto_generate": null,
+                "default": null,
+                "form": "llm",
+                "human_description": {
+                  "en_US": "data for generating chart, each number should be separated by \";\"",
+                  "ja_JP": "data for generating chart, each number should be separated by \";\"",
+                  "pt_BR": "data for generating chart, each number should be separated by \";\"",
+                  "zh_Hans": "用于生成柱状图的数据，每个数字之间用 \";\" 分隔"
+                },
+                "input_schema": null,
+                "label": {
+                  "en_US": "data",
+                  "ja_JP": "data",
+                  "pt_BR": "data",
+                  "zh_Hans": "数据"
+                },
+                "llm_description": "data for generating bar chart, data should be a string contains a list of numbers like \"1;2;3;4;5\"",
+                "max": null,
+                "min": null,
+                "multiple": false,
+                "name": "data",
+                "options": [],
+                "placeholder": null,
+                "precision": null,
+                "required": true,
+                "scope": null,
+                "template": null,
+                "type": "string"
+              },
+              {
+                "auto_generate": null,
+                "default": null,
+                "form": "llm",
+                "human_description": {
+                  "en_US": "X axis for chart, each text should be separated by \";\"",
+                  "ja_JP": "X axis for chart, each text should be separated by \";\"",
+                  "pt_BR": "X axis for chart, each text should be separated by \";\"",
+                  "zh_Hans": "柱状图的 x 轴，每个文本之间用 \";\" 分隔"
+                },
+                "input_schema": null,
+                "label": {
+                  "en_US": "X Axis",
+                  "ja_JP": "X Axis",
+                  "pt_BR": "X Axis",
+                  "zh_Hans": "x 轴"
+                },
+                "llm_description": "x axis for bar chart, x axis should be a string contains a list of texts like \"a;b;c;1;2\" in order to match the data",
+                "max": null,
+                "min": null,
+                "multiple": false,
+                "name": "x_axis",
+                "options": [],
+                "placeholder": null,
+                "precision": null,
+                "required": true,
+                "scope": null,
+                "template": null,
+                "type": "string"
+              }
+            ],
+            "params": {
+              "data": "",
+              "title": "",
+              "x_axis": ""
+            },
+            "plugin_id": "langgenius/echarts",
+            "plugin_unique_identifier": "langgenius/echarts:0.0.9@a3eb908dd0318c524be8f2f6228af8aa686650c22840692e6a611f82dbaa78ba",
+            "provider_icon": "/console/api/workspaces/current/plugin/icon?tenant_id=41249936-6b3b-4cab-9649-3442295ef32f&filename=691511adfb91d182987c7e498dbf53b4b8e7bc65844d5b48ee26fcf661e8e1e7.svg",
+            "provider_icon_dark": "/console/api/workspaces/current/plugin/icon?tenant_id=41249936-6b3b-4cab-9649-3442295ef32f&filename=8e62596c7c7db0215566d36bca7d07dccbd6e9d319d6c05403f6f545aca5e1d2.svg",
+            "provider_id": "langgenius/echarts/echarts",
+            "provider_name": "langgenius/echarts/echarts",
+            "provider_show_name": "ECharts图表生成",
+            "provider_type": "builtin",
+            "selected": false,
+            "title": "柱状图",
+            "tool_configurations": {},
+            "tool_description": "柱状图",
+            "tool_label": "柱状图",
+            "tool_name": "bar_chart",
+            "tool_node_version": "2",
+            "tool_parameters": {
+              "data": {
+                "type": "mixed",
+                "value": "{{#1797079689957.chart_data#}}"
+              },
+              "title": {
+                "type": "mixed",
+                "value": "人形机器人市场份额对比（%）"
+              },
+              "x_axis": {
+                "type": "mixed",
+                "value": "{{#1797079689957.chart_labels#}}"
+              }
+            },
+            "type": "tool"
+          },
+          "height": 51,
+          "id": "1797084267985",
+          "position": {
+            "x": 492.32000000000005,
+            "y": 430.92
+          },
+          "positionAbsolute": {
+            "x": 492.32000000000005,
+            "y": 430.92
+          },
+          "selected": true,
+          "sourcePosition": "right",
+          "targetPosition": "left",
+          "type": "custom",
+          "width": 241,
+          "zIndex": 0
+        },
+        {
+          "data": {
+            "outputs": [
+              {
+                "value_selector": [
+                  "1797084267985",
+                  "text"
+                ],
+                "value_type": "string",
+                "variable": "chart"
+              },
+              {
+                "value_selector": [
+                  "1797088444018",
+                  "files"
+                ],
+                "value_type": "array[file]",
+                "variable": "report_files"
+              }
+            ],
+            "selected": false,
+            "title": "输出",
+            "type": "end"
+          },
+          "height": 114,
+          "id": "1797087945191",
+          "position": {
+            "x": 1093.3200000000002,
+            "y": 430.92
+          },
+          "positionAbsolute": {
+            "x": 1093.3200000000002,
+            "y": 430.92
+          },
+          "selected": true,
+          "sourcePosition": "right",
+          "targetPosition": "left",
+          "type": "custom",
+          "width": 241,
+          "zIndex": 0
+        },
+        {
+          "data": {
+            "authorization": {
+              "type": "no-auth"
+            },
+            "body": {
+              "data": [
+                {
+                  "type": "text",
+                  "value": "{{#1797079689957.result#}}"
+                }
+              ],
+              "type": "raw-text"
+            },
+            "headers": "Content-Type: application/json\nAccept: application/zip",
+            "method": "post",
+            "params": "",
+            "retry_config": {
+              "max_retries": 3,
+              "retry_enabled": false,
+              "retry_interval": 100
+            },
+            "selected": true,
+            "ssl_verify": true,
+            "timeout": {
+              "max_connect_timeout": 0,
+              "max_read_timeout": 0,
+              "max_write_timeout": 0
+            },
+            "title": "生成并下载报告",
+            "type": "http-request",
+            "url": "http://host.docker.internal:8765/v1/reports",
+            "variables": []
+          },
+          "height": 107,
+          "id": "1797088444018",
+          "position": {
+            "x": 793.32,
+            "y": 430.92
+          },
+          "positionAbsolute": {
+            "x": 793.32,
+            "y": 430.92
+          },
+          "selected": true,
+          "sourcePosition": "right",
+          "targetPosition": "left",
+          "type": "custom",
+          "width": 241,
+          "zIndex": 0
+        }
+      ],
+      "viewport": {
+        "x": -614.3842592592598,
+        "y": -96.7222222222224,
+        "zoom": 1.1574074074074077
+      }
+    },
+    "rag_pipeline_variables": []
+  }
+}

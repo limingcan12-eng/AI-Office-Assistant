@@ -1,0 +1,220 @@
+{
+  "version": "0.3.0",
+  "kind": "app",
+  "dependencies": [],
+  "app": {
+    "name": "项目一知识库问答",
+    "mode": "workflow",
+    "description": "有证据则引用，未找到则兜底",
+    "icon": "📚",
+    "icon_background": "#E9F4FF",
+    "use_icon_as_answer_icon": false
+  },
+  "workflow": {
+    "features": {},
+    "environment_variables": [],
+    "conversation_variables": [],
+    "graph": {
+      "nodes": [
+        {
+          "id": "1",
+          "type": "custom",
+          "position": {
+            "x": 100,
+            "y": 160
+          },
+          "positionAbsolute": {
+            "x": 100,
+            "y": 160
+          },
+          "width": 242,
+          "height": 80,
+          "data": {
+            "variables": [
+              {
+                "variable": "question",
+                "label": "问题",
+                "type": "paragraph",
+                "required": true,
+                "max_length": 1000,
+                "options": []
+              }
+            ],
+            "type": "start",
+            "title": "输入问题",
+            "desc": "",
+            "selected": false
+          }
+        },
+        {
+          "id": "2",
+          "type": "custom",
+          "position": {
+            "x": 400,
+            "y": 160
+          },
+          "positionAbsolute": {
+            "x": 400,
+            "y": 160
+          },
+          "width": 242,
+          "height": 80,
+          "data": {
+            "dataset_ids": [],
+            "query_variable_selector": [
+              "1",
+              "question"
+            ],
+            "retrieval_mode": "multiple",
+            "multiple_retrieval_config": {
+              "top_k": 3,
+              "reranking_enable": false
+            },
+            "metadata_filtering_mode": "disabled",
+            "type": "knowledge-retrieval",
+            "title": "检索项目知识",
+            "desc": "",
+            "selected": false
+          }
+        },
+        {
+          "id": "3",
+          "type": "custom",
+          "position": {
+            "x": 700,
+            "y": 160
+          },
+          "positionAbsolute": {
+            "x": 700,
+            "y": 160
+          },
+          "width": 242,
+          "height": 80,
+          "data": {
+            "code_language": "python3",
+            "code": "\"\"\"Dify code-node adapter for source-linked extractive answers.\"\"\"\n\nimport json\n\n\ndef main(result: list) -> dict:\n    citations = []\n    excerpts = []\n    for item in result:\n        if not isinstance(item, dict):\n            continue\n        text = str(item.get(\"content\") or \"\").strip()\n        metadata = item.get(\"metadata\") or {}\n        name = metadata.get(\"document_name\") or item.get(\"title\")\n        if not text or not name:\n            continue\n        if (name, text) in excerpts:\n            continue\n        excerpts.append((name, text))\n        citations.append({\"title\": name, \"dataset_id\": metadata.get(\"dataset_id\"),\n                          \"document_id\": metadata.get(\"document_id\"), \"segment_id\": metadata.get(\"segment_id\")})\n        if len(excerpts) == 3:\n            break\n    response = \"\\n\\n\".join(f\"[{i}] {text}（来源：{name}）\" for i, (name, text) in enumerate(excerpts, 1))\n    return {\"answer\": response or \"当前知识库未找到足够证据，请补充资料或换一种问法。\",\n            \"sources\": json.dumps(citations, ensure_ascii=False),\n            \"status\": \"evidence_found\" if citations else \"no_evidence\"}\n",
+            "variables": [
+              {
+                "variable": "result",
+                "value_selector": [
+                  "2",
+                  "result"
+                ]
+              }
+            ],
+            "outputs": {
+              "answer": {
+                "type": "string",
+                "children": null
+              },
+              "sources": {
+                "type": "string",
+                "children": null
+              },
+              "status": {
+                "type": "string",
+                "children": null
+              }
+            },
+            "type": "code",
+            "title": "构建引用与兜底",
+            "desc": "",
+            "selected": false
+          }
+        },
+        {
+          "id": "4",
+          "type": "custom",
+          "position": {
+            "x": 1000,
+            "y": 160
+          },
+          "positionAbsolute": {
+            "x": 1000,
+            "y": 160
+          },
+          "width": 242,
+          "height": 80,
+          "data": {
+            "outputs": [
+              {
+                "variable": "answer",
+                "value_selector": [
+                  "3",
+                  "answer"
+                ],
+                "value_type": "string"
+              },
+              {
+                "variable": "sources",
+                "value_selector": [
+                  "3",
+                  "sources"
+                ],
+                "value_type": "string"
+              },
+              {
+                "variable": "status",
+                "value_selector": [
+                  "3",
+                  "status"
+                ],
+                "value_type": "string"
+              }
+            ],
+            "type": "end",
+            "title": "输出",
+            "desc": "",
+            "selected": false
+          }
+        }
+      ],
+      "edges": [
+        {
+          "id": "1-2",
+          "source": "1",
+          "target": "2",
+          "sourceHandle": "source",
+          "targetHandle": "target",
+          "type": "custom",
+          "data": {
+            "sourceType": "start",
+            "targetType": "knowledge-retrieval",
+            "isInIteration": false
+          }
+        },
+        {
+          "id": "2-3",
+          "source": "2",
+          "target": "3",
+          "sourceHandle": "source",
+          "targetHandle": "target",
+          "type": "custom",
+          "data": {
+            "sourceType": "knowledge-retrieval",
+            "targetType": "code",
+            "isInIteration": false
+          }
+        },
+        {
+          "id": "3-4",
+          "source": "3",
+          "target": "4",
+          "sourceHandle": "source",
+          "targetHandle": "target",
+          "type": "custom",
+          "data": {
+            "sourceType": "code",
+            "targetType": "end",
+            "isInIteration": false
+          }
+        }
+      ],
+      "viewport": {
+        "x": 0,
+        "y": 0,
+        "zoom": 1
+      }
+    }
+  }
+}

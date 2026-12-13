@@ -1,0 +1,285 @@
+{
+  "app": {
+    "description": "统一调用项目一的本地模块",
+    "icon": "📚",
+    "icon_background": "#E9F4FF",
+    "icon_type": "emoji",
+    "mode": "workflow",
+    "name": "AI综合自动化办公助手",
+    "use_icon_as_answer_icon": false
+  },
+  "dependencies": [],
+  "kind": "app",
+  "version": "0.7.0",
+  "workflow": {
+    "conversation_variables": [],
+    "environment_variables": [
+      {
+        "description": "本地工具服务令牌",
+        "id": "office-assistant-token",
+        "name": "OFFICE_ASSISTANT_TOKEN",
+        "selector": [
+          "env",
+          "OFFICE_ASSISTANT_TOKEN"
+        ],
+        "value": "",
+        "value_type": "secret"
+      }
+    ],
+    "features": {
+      "file_upload": {},
+      "sensitive_word_avoidance": {
+        "enabled": false
+      },
+      "text_to_speech": {
+        "enabled": false,
+        "language": "",
+        "voice": ""
+      }
+    },
+    "graph": {
+      "edges": [
+        {
+          "data": {
+            "isInIteration": false,
+            "isInLoop": false,
+            "iteration_id": null,
+            "loop_id": null,
+            "sourceType": "start",
+            "targetType": "code"
+          },
+          "id": "1-2",
+          "source": "1",
+          "sourceHandle": "source",
+          "target": "2",
+          "targetHandle": "target",
+          "type": "custom",
+          "zIndex": 0
+        },
+        {
+          "data": {
+            "isInIteration": false,
+            "isInLoop": false,
+            "iteration_id": null,
+            "loop_id": null,
+            "sourceType": "code",
+            "targetType": "http-request"
+          },
+          "id": "2-3",
+          "source": "2",
+          "sourceHandle": "source",
+          "target": "3",
+          "targetHandle": "target",
+          "type": "custom",
+          "zIndex": 0
+        },
+        {
+          "data": {
+            "isInIteration": false,
+            "isInLoop": false,
+            "iteration_id": null,
+            "loop_id": null,
+            "sourceType": "http-request",
+            "targetType": "end"
+          },
+          "id": "3-4",
+          "source": "3",
+          "sourceHandle": "source",
+          "target": "4",
+          "targetHandle": "target",
+          "type": "custom",
+          "zIndex": 0
+        }
+      ],
+      "nodes": [
+        {
+          "data": {
+            "desc": "",
+            "selected": false,
+            "title": "提出办公需求",
+            "type": "start",
+            "variables": [
+              {
+                "label": "需求",
+                "max_length": 1000,
+                "options": [],
+                "required": true,
+                "type": "paragraph",
+                "variable": "message"
+              },
+              {
+                "label": "参数 JSON（可选）",
+                "max_length": 20000,
+                "options": [],
+                "required": false,
+                "type": "paragraph",
+                "variable": "params_json"
+              }
+            ]
+          },
+          "height": 134,
+          "id": "1",
+          "position": {
+            "x": 100,
+            "y": 160
+          },
+          "positionAbsolute": {
+            "x": 100,
+            "y": 160
+          },
+          "selected": false,
+          "sourcePosition": null,
+          "targetPosition": null,
+          "type": "custom",
+          "width": 242,
+          "zIndex": 0
+        },
+        {
+          "data": {
+            "code": "import json\n\ndef main(message: str, params_json: str = '') -> dict:\n    raw = (params_json or '').strip()\n    params = json.loads(raw) if raw else {}\n    if not isinstance(params, dict):\n        raise ValueError('参数必须为 JSON 对象')\n    return {'body': json.dumps({'message': message, 'params': params}, ensure_ascii=False)}\n",
+            "code_language": "python3",
+            "outputs": {
+              "body": {
+                "children": null,
+                "type": "string"
+              }
+            },
+            "selected": false,
+            "title": "准备工具参数",
+            "type": "code",
+            "variables": [
+              {
+                "value_selector": [
+                  "1",
+                  "message"
+                ],
+                "variable": "message"
+              },
+              {
+                "value_selector": [
+                  "1",
+                  "params_json"
+                ],
+                "variable": "params_json"
+              }
+            ]
+          },
+          "height": 51,
+          "id": "2",
+          "position": {
+            "x": 400,
+            "y": 160
+          },
+          "positionAbsolute": {
+            "x": 400,
+            "y": 160
+          },
+          "selected": true,
+          "sourcePosition": null,
+          "targetPosition": null,
+          "type": "custom",
+          "width": 241,
+          "zIndex": 0
+        },
+        {
+          "data": {
+            "authorization": {
+              "type": "no-auth"
+            },
+            "body": {
+              "data": [
+                {
+                  "type": "text",
+                  "value": "{{#2.body#}}"
+                }
+              ],
+              "type": "raw-text"
+            },
+            "headers": "Content-Type: application/json\nAuthorization: Bearer {{#env.OFFICE_ASSISTANT_TOKEN#}}",
+            "method": "post",
+            "params": "",
+            "retry_config": {
+              "max_retries": 0,
+              "retry_enabled": false,
+              "retry_interval": 100
+            },
+            "selected": false,
+            "ssl_verify": true,
+            "timeout": {
+              "max_connect_timeout": 10,
+              "max_read_timeout": 60,
+              "max_write_timeout": 10
+            },
+            "title": "执行办公助手工具",
+            "type": "http-request",
+            "url": "http://host.docker.internal:8770/run"
+          },
+          "height": 107,
+          "id": "3",
+          "position": {
+            "x": 700,
+            "y": 160
+          },
+          "positionAbsolute": {
+            "x": 700,
+            "y": 160
+          },
+          "selected": false,
+          "sourcePosition": null,
+          "targetPosition": null,
+          "type": "custom",
+          "width": 241,
+          "zIndex": 0
+        },
+        {
+          "data": {
+            "desc": "",
+            "outputs": [
+              {
+                "value_selector": [
+                  "3",
+                  "body"
+                ],
+                "value_type": "string",
+                "variable": "result"
+              },
+              {
+                "value_selector": [
+                  "3",
+                  "status_code"
+                ],
+                "value_type": "number",
+                "variable": "http_status"
+              }
+            ],
+            "selected": false,
+            "title": "输出",
+            "type": "end"
+          },
+          "height": 114,
+          "id": "4",
+          "position": {
+            "x": 1000,
+            "y": 160
+          },
+          "positionAbsolute": {
+            "x": 1000,
+            "y": 160
+          },
+          "selected": false,
+          "sourcePosition": null,
+          "targetPosition": null,
+          "type": "custom",
+          "width": 241,
+          "zIndex": 0
+        }
+      ],
+      "viewport": {
+        "x": -577.0472472312962,
+        "y": 266.521193530396,
+        "zoom": 0.7648792924866543
+      }
+    },
+    "rag_pipeline_variables": []
+  }
+}
